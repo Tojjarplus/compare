@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقارنة الطلب عبر الواتساب مع تطبيقات التوصيل</title>
+<meta name="claude:search" content="صفحة عربية للجوال بألوان هادئة تقارن ما يبقى للمطعم من كل طلب عبر الواتساب مقابل تطبيقات التوصيل، ببطاقتين قابلتين للفتح ورقم كبير للربح الإضافي. يختار صاحب المطعم من يدفع التوصيل ويعدّل سعر الوجبة وعدد الطلبات. تشبه عرض سعر أو مقارنة تكاليف للمطاعم.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef5f2,#0f1d1b);--ink:light-dark(#22332f,#e4efec);--mut:light-dark(#5f746f,#9fb5af);--line:light-dark(#d5e4de,#263935);--card:light-dark(#ffffff,#162724);--teal:#2f7f75;--sage:#7fb3a3;--coral:#d4786a;--sand:light-dark(#f3ece0,#2a2620);--good:light-dark(#2f7f75,#7fc9b5);--bad:light-dark(#b85f52,#e59a8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.w{max-width:520px;margin:auto;padding:0 16px}
+header{background:var(--teal);color:#fff;padding:26px 0 46px;text-align:center;border-radius:0 0 28px 28px}
+header small{opacity:.85;font-size:14px}
+header h1{font-size:clamp(24px,6.4vw,32px);line-height:1.3;margin:6px 0 0}
+.panel{background:var(--card);border-radius:20px;padding:16px;margin-top:-30px;box-shadow:0 6px 24px rgb(47 127 117/.12)}
+.q{font-weight:600;font-size:15px;margin:0 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+.seg+.q{margin-top:14px}
+button{font:inherit;font-size:16px;min-height:48px;padding:6px 8px;border-radius:11px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+button.on{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgb(47 127 117/.3)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.price div{background:var(--card);border-radius:18px;padding:14px;text-align:center;display:grid;gap:2px}
+.price span{font-size:14px;color:var(--mut)}
+.price b{font-size:32px;line-height:1.15;color:var(--good)}
+.price .ap b{color:var(--bad)}
+.price small{font-size:13px;color:var(--mut)}
+.bill li.s{font-size:14px;color:var(--mut)}
+.bill li.tot{font-weight:700;border-top:2px solid var(--ink)}
+.bill li.tot b{font-weight:700}
+.win{margin:16px 0;border-radius:20px;background:var(--sage);color:#123a33;padding:20px 16px;text-align:center}
+.win.bad{background:var(--sand);color:var(--ink)}
+.win small{font-size:15px}
+.win .big{font-size:clamp(34px,10vw,48px);font-weight:700;line-height:1.15}
+.win p{margin:4px 0 0;font-size:17px}
+.bills{display:grid;gap:12px}
+.bill{border-radius:20px;overflow:hidden;background:var(--card)}
+.bill summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;cursor:pointer;min-height:64px}
+.bill summary::-webkit-details-marker{display:none}
+.bill summary .t{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.bill summary .t i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.app .t i{background:var(--coral)}.us .t i{background:var(--teal)}
+.bill summary .k{text-align:end;line-height:1.2}
+.bill summary .k b{display:block;font-size:26px}
+.bill summary .k span{font-size:13px;color:var(--mut)}
+.app .k b{color:var(--bad)}.us .k b{color:var(--good)}
+.bill summary:after{content:"▾";color:var(--mut);transition:transform .2s}
+.bill[open] summary:after{transform:rotate(180deg)}
+.bill ul{list-style:none;margin:0;padding:0 16px 12px}
+.bill li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:16px}
+.bill li b{white-space:nowrap;font-weight:600}
+.bill li.m b{color:var(--bad)}
+.hint{text-align:center;font-size:13px;color:var(--mut);margin:6px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chips button{flex:none;background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
+.chips button.on{background:var(--teal);color:#fff}
+.menu{margin:18px 0}
+.menu h2{font-size:21px;margin:0 0 4px}
+.note2{font-size:14px;color:var(--mut);margin:0 0 10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;width:100%;text-align:start;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;min-height:64px;font-variant-numeric:tabular-nums}
+.it.on{box-shadow:inset 0 0 0 2px var(--teal)}
+.it .n{font-weight:600;grid-row:span 2}
+.it .n small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.it .c{text-align:center;line-height:1.2}
+.it .c b{display:block;font-size:19px}
+.it .c span{font-size:12px;color:var(--mut)}
+.it .w b{color:var(--good)}.it .a b{color:var(--bad)}
+.it .d{grid-column:2/4;text-align:center;font-size:13px;background:var(--sand);border-radius:999px;padding:1px 8px}
+.facts{display:grid;gap:10px;margin:16px 0}
+.facts div{background:var(--card);border-radius:16px;padding:14px 16px;border-inline-start:4px solid var(--sage)}
+.facts b{display:block;font-size:17px}
+.facts span{font-size:15px;color:var(--mut)}
+details.more{margin:12px 0;background:var(--card);border-radius:16px;padding:0 16px}
+details.more summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+table{width:100%;border-collapse:collapse;margin-bottom:12px;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.note{font-size:14px;color:var(--mut);padding-inline-start:18px}
+footer{padding:6px 0 36px;font-size:13px;color:var(--mut);text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<small id="sub">مطعم لؤلؤة الشام: وجبة أوزي لحم يومية</small>
+<h1 id="hl">الطلب عبر الواتساب يترك لك أكثر</h1>
+</div></header>
+
+<main class="w">
+<div class="panel">
+<p class="q">اختر الوجبة</p>
+<div class="chips" id="ml"></div>
+<p class="q">من يدفع التوصيل معنا؟</p>
+<div class="seg" id="sp">
+<button type="button" data-s="0">العميل</button>
+<button type="button" data-s="h" class="on">مناصفة</button>
+<button type="button" data-s="a">المطعم</button>
+</div>
+<p class="q">كم طلب في الشهر؟</p>
+<div class="seg" id="oc">
+<button type="button" data-o="300" class="on">300</button>
+<button type="button" data-o="600">600</button>
+<button type="button" data-o="1000">1000</button>
+</div>
+</div>
+
+<div class="price">
+<div><span>سعر الوجبة الأصلي</span><b id="p1"></b><small>معنا عبر الواتساب</small></div>
+<div class="ap"><span>سعرها في التطبيقات</span><b id="p2"></b><small id="p3"></small></div>
+</div>
+
+<div class="win" id="win"><small>الفرق لصالحك</small><div class="big" id="dd"></div><p id="dm"></p></div>
+
+<div class="bills">
+<details class="bill app" open><summary><span class="t"><i></i>التطبيقات</span><span class="k"><b id="ka"></b><span>يبقى للمطعم</span></span></summary><ul id="la"></ul></details>
+<details class="bill us" open><summary><span class="t"><i></i>معنا عبر الواتساب</span><span class="k"><b id="kw"></b><span>يبقى للمطعم</span></span></summary><ul id="lw"></ul></details>
+</div>
+<p class="hint">اضغط على البطاقة لإخفاء التفاصيل أو إظهارها</p>
+
+<section class="menu">
+<h2>أسعار المنيو: الواتساب مقابل التطبيقات</h2>
+<p class="note2">نفس الأصناف من نفس المطعم. اضغط على أي صنف لترى حسبته كاملة.</p>
+<div id="mt"></div>
+<p class="note2" id="mts"></p>
+</section>
+
+<div class="facts">
+<div><b>بدون عمولة</b><span>1.5 ريال فقط على الطلب مهما كان مبلغه</span></div>
+<div><b>العميل يدفع أقل</b><span id="fcs"></span></div>
+<div><b>العميل عميلك</b><span>رقمه عندك وتتواصل معه مباشرة</span></div>
+</div>
+
+<details class="more">
+<summary>تعديل الأرقام</summary>
+<form class="grid" id="f" onsubmit="return false">
+<label>سعر الوجبة في الواتساب<input type="number" id="pw" value="53" min="0" step="0.5" inputmode="decimal"></label>
+<label>سعر الوجبة في التطبيق<input type="number" id="pa" value="69" min="0" step="0.5" inputmode="decimal"></label>
+<label>عدد الطلبات في الشهر<input type="number" id="or" value="300" min="0" step="50" inputmode="numeric"></label>
+<label>عمولة التطبيق %<input type="number" id="cm" value="21" min="0" step="0.5" inputmode="decimal"></label>
+<label>رسوم الدفع %<input type="number" id="pp" value="2.5" min="0" step="0.1" inputmode="decimal"></label>
+<label>رسومنا لكل طلب<input type="number" id="fe" value="1.5" min="0" step="0.5" inputmode="decimal"></label>
+<label>توصيلنا<input type="number" id="dl" value="16" min="0" step="1" inputmode="decimal"></label>
+</form>
+</details>
+
+<details class="more">
+<summary>كم يتحمل المطعم من التوصيل حسب قيمة الطلب</summary>
+<table>
+<thead><tr><th>قيمة الطلب</th><th>يتحمل في التطبيق</th><th>يقدر يتحمل معنا ويبقى رابحاً حتى</th></tr></thead>
+<tbody id="bt"></tbody>
+</table>
+<p class="note">العمود الأخير محسوب بنفس فرق السعر بين الواتساب والتطبيق في المثال، والباقي من التوصيل يدفعه العميل.</p>
+</details>
+
+<details class="more">
+<summary>ملاحظات على الأرقام</summary>
+<ul class="note">
+<li>عمولة التطبيق 21% من سعر التطبيق كما في المثال (69 × 21% = 14.49). النسبة تختلف حسب عقد كل مطعم.</li>
+<li>رسوم الدفع 2.5% في الحالتين، على سعر الوجبة.</li>
+<li>ما يتحمله المطعم من توصيل التطبيق حسب قيمة الطلب: من 25 إلى 35 ريال 4 ريال، من 35 إلى 45 ريال 9، من 45 إلى 55 ريال 11، من 55 إلى 70 ريال 15. أقل من 25 أو أكثر من 70 افترضنا 4 و15.</li>
+<li>لا تشمل المقارنة رسوم التوصيل التي يدفعها العميل للتطبيق.</li>
+</ul>
+</details>
+</main>
+<footer>أرقام توضيحية، وتتغير حسب عقد كل مطعم مع كل تطبيق.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const f2=x=>(Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\.00$/,'');
+const f0=x=>Math.round(x).toLocaleString('en-US');
+const bands=[[0,25,4],[25,35,4],[35,45,9],[45,55,11],[55,70,15],[70,1e9,15]];
+const band=p=>(bands.find(b=>p>=b[0]&&p<b[1])||[0,0,15])[2];
+const items=[
+ ['أوزي لحم يومي','Daily Meat Ouzi',53,69],
+ ['مشكل لحم','Mixed Meat Grills',35,45],
+ ['مشكل مشاوي عادي','Regular Mixed Grills',30,39],
+ ['كباب لحم','Meat Kebab',30,39],
+ ['مشكل مقبلات','Mixed Appetizers',12,18]];
+let cur=0;
+function pick(i){cur=i;$('pw').value=items[i][2];$('pa').value=items[i][3];draw()}
+function menu(){
+ $('ml').innerHTML=items.map((m,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${m[0]}</button>`).join('');
+ $('mt').innerHTML=items.map((m,i)=>`<button type="button" class="it${i===cur?' on':''}" data-i="${i}"><span class="n">${m[0]}<small>${m[1]}</small></span><span class="c w"><b>${f2(m[2])}</b><span>واتساب</span></span><span class="c a"><b>${f2(m[3])}</b><span>التطبيقات</span></span><span class="d">أغلى في التطبيقات بـ ${f2(m[3]-m[2])} ريال (${Math.round((m[3]-m[2])/m[2]*100)}%)</span></button>`).join('');
+ const tw=items.reduce((s,m)=>s+m[2],0),ta=items.reduce((s,m)=>s+m[3],0);
+ $('mts').textContent=`لو طلب العميل الأصناف الخمسة: ${f2(tw)} ريال معنا مقابل ${f2(ta)} ريال في التطبيقات، أي ${f2(ta-tw)} ريال فرق (${Math.round((ta-tw)/tw*100)}%). أسعار الواتساب من منيو المطعم، وأسعار التطبيقات قبل الخصم.`;
+}
+const num=i=>Math.max(0,parseFloat($(i).value)||0);
+let mode='h';
+const li=(t,v,m,c)=>`<li class="${c||(m?'m':'')}"><span>${t}</span><b>${m&&v>0?'− ':''}${f2(v)} ريال</b></li>`;
+function draw(){
+ const pw=num('pw'),pa=num('pa'),cm=num('cm')/100,pp=num('pp')/100,fe=num('fe'),dl=num('dl'),or=num('or');
+ const s=mode==='0'?0:mode==='a'?dl:dl/2;
+ const ca=pa*cm,ya=pa*pp,da=band(pa),na=pa-ca-ya-da;
+ const yw=pw*pp,nw=pw-fe-yw-s,d=nw-na;
+ $('la').innerHTML=li('سعر الوجبة الأصلي',pw,0,'s')+li('زيادة السعر في التطبيق',pa-pw,0,'s')+li('العميل يدفع للوجبة',pa)+li(`عمولة التطبيق ${f2(cm*100)}%`,ca,1)+li(`رسوم الدفع ${f2(pp*100)}%`,ya,1)+li('توصيل يتحمله المطعم',da,1)+li('الصافي للمطعم',na,0,'tot');
+ $('lw').innerHTML=li('سعر الوجبة الأصلي',pw,0,'s')+li('زيادة السعر',0,0,'s')+li('العميل يدفع للوجبة',pw)+li('رسومنا الثابتة',fe,1)+li(`رسوم الدفع ${f2(pp*100)}%`,yw,1)+li('توصيل يتحمله المطعم',s,1)+li('الصافي للمطعم',nw,0,'tot');
+ $('p1').textContent=f2(pw)+' ريال';$('p2').textContent=f2(pa)+' ريال';$('p3').textContent=`أغلى بـ ${f2(pa-pw)} ريال (${Math.round(pw>0?(pa-pw)/pw*100:0)}%)`;
+ $('ka').textContent=f2(na)+' ريال';$('kw').textContent=f2(nw)+' ريال';
+ 
+ const ok=d>=0;
+ $('win').classList.toggle('bad',!ok);
+ $('dd').textContent=ok?`+${f2(d)} ريال`:`${f2(d)} ريال`;
+ $('win').querySelector('small').textContent=ok?'تكسب زيادة في كل طلب':'الفرق في كل طلب';
+ $('dm').textContent=ok?`يعني ${f0(d*or)} ريال زيادة في الشهر على ${f0(or)} طلب`:'اختر أن يدفع العميل جزءاً أكبر من التوصيل ليصير الواتساب أربح';
+ $('hl').textContent=ok?`معنا يبقى لك ${f2(nw)} ريال بدل ${f2(na)} في التطبيقات`:'الطلب عبر الواتساب يترك لك أكثر';
+ $('fcs').textContent=`يدفع ${f2(pw)} ريال للوجبة بدل ${f2(pa)}، ومعها ${f2(dl-s)} ريال توصيل`;
+ const r=pa>0?pw/pa:1;
+ $('bt').innerHTML=bands.slice(1,5).map(([a,b,c])=>{const p=(a+b)/2,w=p*r,mx=Math.max(0,Math.min(dl,(w-fe-w*pp)-(p-p*cm-p*pp-c)));return `<tr><td>${a} إلى ${b} ريال</td><td>${c} ريال</td><td>${f2(mx)} ريال</td></tr>`}).join('');
+ menu();$('sub').textContent='مطعم لؤلؤة الشام: '+(cur>=0?items[cur][0]:'وجبة من اختيارك');
+ document.querySelectorAll('#oc button').forEach(b=>b.classList.toggle('on',+b.dataset.o===or));
+ document.querySelectorAll('#sp button').forEach(b=>b.classList.toggle('on',b.dataset.s===mode));
+}
+$('sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.s;draw()});
+$('f').addEventListener('input',()=>{const m=items.findIndex(m=>m[2]===num('pw')&&m[3]===num('pa'));cur=m;draw()});
+for(const id of['ml','mt'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;pick(+b.dataset.i);if(id==='mt')window.scrollTo({top:0,behavior:'smooth'})});
+$('oc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('or').value=b.dataset.o;$('or').dispatchEvent(new Event('input',{bubbles:true}))});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
